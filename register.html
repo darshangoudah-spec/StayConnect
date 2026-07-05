@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - StayConnect</title>
+    <link rel="stylesheet" href="style.css?v=12">
+    <script src="theme.js?v=12"></script>
+    <style>
+        .error-msg {
+            color: var(--accent-red, #f43f5e);
+            font-size: 13px;
+            margin-top: 6px;
+            margin-bottom: 2px;
+            font-weight: 500;
+            display: none;
+            align-items: center;
+            gap: 6px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .requirements-box {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--border-glow);
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-top: 10px;
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            animation: slideDown 0.3s ease;
+        }
+        
+        .req-item {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .req-item.valid {
+            color: var(--accent-emerald, #10b981) !important;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="auth-page">
+
+    <!-- THEME TOGGLE BUTTON -->
+    <button class="theme-toggle-btn" id="themeToggle" onclick="toggleTheme()" title="Theme Switcher" style="position: absolute; top: 20px; right: 20px; z-index: 1000;">
+        <svg id="sunIcon" style="display:none; width: 18px; height: 18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        <svg id="moonIcon" style="display:none; width: 18px; height: 18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+    </button>
+
+    <div class="box">
+
+        <!-- LOGO + TITLE -->
+        <div class="logo-title">
+            <h2>Create Account</h2>
+        </div>
+
+        <!-- ERROR BANNER -->
+        <div id="error-banner" style="display: none; background: rgba(244, 63, 94, 0.08); border: 1px solid rgba(244, 63, 94, 0.2); color: #f43f5e; padding: 12px; border-radius: 12px; font-size: 13.5px; font-weight: 600; margin-bottom: 20px; text-align: center; align-items: center; justify-content: center; gap: 8px;">
+            <span>❌</span> <span id="error-message"></span>
+        </div>
+
+        <!-- FORM -->
+        <form action="register.php" method="POST">
+
+            <input type="text" name="username" placeholder="Username" pattern="[a-zA-Z][a-zA-Z0-9_]*" title="Username must start with a letter and contain only letters, numbers, or underscores" required>
+
+            <input type="email" name="email" placeholder="Email Address" required>
+
+            <input type="tel" name="phone" placeholder="Mobile Number" maxlength="10" pattern="[0-9]{10}" title="Enter exactly 10 digits" required>
+
+            <input type="password" name="password" placeholder="Password" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[^A-Za-z0-9]).{8,11}" title="Password must be 8 to 11 characters long, containing at least one uppercase letter, one lowercase letter, and one special character" required>
+
+            <select name="role" required>
+                <option value="">Select Role</option>
+                <option value="owner">🏠 Owner</option>
+                <option value="customer">👤 Customer</option>
+            </select>
+
+            <button type="submit" name="register" class="register-btn">Register</button>
+
+        </form>
+
+        <!-- LOGIN LINK -->
+        <div class="link">
+            Already have account? <a href="login.html">Login</a>
+        </div>
+
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.querySelector('form');
+        const usernameInput = document.querySelector('input[name="username"]');
+        const passwordInput = document.querySelector('input[name="password"]');
+        const phoneInput = document.querySelector('input[name="phone"]');
+        
+        // Create error message element for username
+        const usernameError = document.createElement('div');
+        usernameError.className = 'error-msg';
+        usernameError.id = 'username-error';
+        usernameInput.parentNode.insertBefore(usernameError, usernameInput.nextSibling);
+        
+        // Create requirements box for password
+        const reqBox = document.createElement('div');
+        reqBox.className = 'requirements-box';
+        reqBox.id = 'password-requirements';
+        reqBox.innerHTML = `
+            <div class="req-item" id="req-length">❌ 8 to 11 characters</div>
+            <div class="req-item" id="req-upper">❌ At least one uppercase letter</div>
+            <div class="req-item" id="req-lower">❌ At least one lowercase letter</div>
+            <div class="req-item" id="req-special">❌ At least one special character</div>
+        `;
+        passwordInput.parentNode.insertBefore(reqBox, passwordInput.nextSibling);
+
+        function showUsernameError(message) {
+            usernameError.innerHTML = '⚠️ ' + message;
+            usernameError.style.display = 'flex';
+            usernameInput.style.borderColor = 'var(--accent-red)';
+        }
+
+        function clearUsernameError() {
+            usernameError.style.display = 'none';
+            usernameInput.style.borderColor = '';
+        }
+
+        // Username Real-time Validation & Sanitization
+        usernameInput.addEventListener('input', function() {
+            let val = this.value;
+            if (val.length > 0) {
+                // Check if first character is NOT a letter
+                if (!/^[a-zA-Z]/.test(val)) {
+                    // Instantly strip all non-letter characters from the start
+                    this.value = val.replace(/^[^a-zA-Z]+/, '');
+                    showUsernameError("Username must start with a letter!");
+                } else if (!/^[a-zA-Z][a-zA-Z0-9_]*$/.test(val)) {
+                    // Strip invalid characters from the rest of the string
+                    this.value = val.slice(0, 1) + val.slice(1).replace(/[^a-zA-Z0-9_]/g, '');
+                    showUsernameError("Username can only contain letters, numbers, and underscores!");
+                } else {
+                    clearUsernameError();
+                }
+            } else {
+                clearUsernameError();
+            }
+        });
+
+        // Phone Real-time Validation & Sanitization (Strict numbers only)
+        phoneInput.addEventListener('keypress', function(e) {
+            if (e.key.length === 1 && (e.key < '0' || e.key > '9')) {
+                e.preventDefault();
+            }
+        });
+
+        phoneInput.addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+
+        // Password Real-time Validation
+        passwordInput.addEventListener('focus', function() {
+            reqBox.style.display = 'flex';
+        });
+
+        passwordInput.addEventListener('blur', function() {
+            // Hide if valid, otherwise keep showing or let it hide
+            if (validatePassword(this.value)) {
+                reqBox.style.display = 'none';
+            }
+        });
+
+        function validatePassword(val) {
+            const isLengthValid = val.length >= 8 && val.length < 12;
+            const hasUpper = /[A-Z]/.test(val);
+            const hasLower = /[a-z]/.test(val);
+            const hasSpecial = /[^A-Za-z0-9]/.test(val);
+
+            updateReq('req-length', isLengthValid);
+            updateReq('req-upper', hasUpper);
+            updateReq('req-lower', hasLower);
+            updateReq('req-special', hasSpecial);
+
+            if (isLengthValid && hasUpper && hasLower && hasSpecial) {
+                passwordInput.style.borderColor = 'var(--accent-emerald)';
+                return true;
+            } else {
+                passwordInput.style.borderColor = 'var(--accent-red)';
+                return false;
+            }
+        }
+
+        function updateReq(id, isValid) {
+            const item = document.getElementById(id);
+            if (isValid) {
+                item.innerHTML = '✅ ' + item.innerHTML.substring(2);
+                item.classList.add('valid');
+            } else {
+                item.innerHTML = '❌ ' + item.innerHTML.substring(2);
+                item.classList.remove('valid');
+            }
+        }
+
+        passwordInput.addEventListener('input', function() {
+            validatePassword(this.value);
+        });
+
+        // Prevent form submission if validation fails
+        form.addEventListener('submit', function(e) {
+            const uVal = usernameInput.value;
+            const pVal = passwordInput.value;
+            const phoneVal = phoneInput.value;
+
+            if (!/^[a-zA-Z][a-zA-Z0-9_]*$/.test(uVal)) {
+                e.preventDefault();
+                showUsernameError("Username must start with a letter and contain only letters, numbers, or underscores!");
+                usernameInput.focus();
+                return;
+            }
+
+            if (phoneVal.length !== 10) {
+                e.preventDefault();
+                phoneInput.focus();
+                alert("Mobile number must be exactly 10 digits!");
+                return;
+            }
+
+            if (!validatePassword(pVal)) {
+                e.preventDefault();
+                reqBox.style.display = 'flex';
+                passwordInput.focus();
+                alert("Please satisfy all password requirements!");
+            }
+        });
+    });
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const error = urlParams.get('error');
+    if (error) {
+        const banner = document.getElementById('error-banner');
+        const msg = document.getElementById('error-message');
+        if (banner && msg) {
+            banner.style.display = 'flex';
+            if (error === 'email_registered') {
+                msg.textContent = 'Email already registered. Please login.';
+            } else if (error === 'mail_failed') {
+                msg.textContent = 'Verification email failed to send. Try again.';
+            } else if (error === 'invalid_username') {
+                msg.textContent = 'Invalid username format.';
+            } else if (error === 'invalid_password') {
+                msg.textContent = 'Invalid password format.';
+            } else {
+                msg.textContent = 'An error occurred. Please try again.';
+            }
+        }
+    }
+    </script>
+</body>
+</html>

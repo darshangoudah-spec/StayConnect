@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - StayConnect</title>
+    <link rel="stylesheet" href="style.css?v=12">
+    <script src="theme.js?v=12"></script>
+</head>
+<body class="auth-page">
+
+    <!-- THEME TOGGLE BUTTON -->
+    <button class="theme-toggle-btn" id="themeToggle" onclick="toggleTheme()" title="Theme Switcher" style="position: absolute; top: 20px; right: 20px; z-index: 1000;">
+        <svg id="sunIcon" style="display:none; width: 18px; height: 18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        <svg id="moonIcon" style="display:none; width: 18px; height: 18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+    </button>
+
+    <div class="box">
+
+        <!-- LOGO + TITLE -->
+        <div class="logo-title">
+            <h2>Login</h2>
+        </div>
+
+        <!-- ERROR BANNER -->
+        <div id="error-banner" style="display: none; background: rgba(244, 63, 94, 0.08); border: 1px solid rgba(244, 63, 94, 0.2); color: #f43f5e; padding: 12px; border-radius: 12px; font-size: 13.5px; font-weight: 600; margin-bottom: 20px; text-align: center; align-items: center; justify-content: center; gap: 8px;">
+            <span>❌</span> <span id="error-message"></span>
+        </div>
+
+        <!-- FORM -->
+        <form action="login.php" method="POST">
+
+            <input type="email" name="email" placeholder="Email Address" required>
+
+            <input type="password" name="password" placeholder="Password" required>
+
+            <button type="submit" name="login" class="login-btn">Login</button>
+
+        </form>
+
+        <!-- LINKS -->
+        <div class="link">
+            Don't have an account? <a href="register.html">Register</a>
+            <br>
+            <a href="forgot_password.html" style="color: #ffd700 !important; font-weight: normal !important; font-size: 13.5px !important; margin-top: 8px; display: inline-block;">Forgot Password?</a>
+        </div>
+
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const error = urlParams.get('error');
+        if (error) {
+            const banner = document.getElementById('error-banner');
+            const msg = document.getElementById('error-message');
+            if (banner && msg) {
+                banner.style.display = 'flex';
+                if (error === 'wrong_password') {
+                    msg.textContent = 'Wrong password. Please try again.';
+                } else if (error === 'user_not_found') {
+                    msg.textContent = 'User not found. Please register.';
+                } else if (error === 'empty_fields') {
+                    msg.textContent = 'Please fill out all fields.';
+                } else {
+                    msg.textContent = 'An error occurred. Please try again.';
+                }
+            }
+        }
+    </script>
+</body>
+</html>

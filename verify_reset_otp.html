@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify OTP - StayConnect</title>
+    <link rel="stylesheet" href="style.css?v=12">
+    <script src="theme.js?v=12"></script>
+</head>
+<body class="auth-page">
+
+    <div class="box">
+
+        <!-- LOGO + TITLE -->
+        <div class="logo-title">
+            <h2>Verify OTP</h2>
+        </div>
+
+        <!-- FORM -->
+        <form action="verify_reset_otp.php" method="POST">
+
+            <input type="text" name="otp" class="otp-input" placeholder="••••••" maxlength="6" required style="font-size: 20px !important; text-align: center !important; letter-spacing: 5px !important;">
+
+            <button type="submit" name="verify">Verify OTP</button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

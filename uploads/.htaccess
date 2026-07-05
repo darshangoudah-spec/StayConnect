@@ -1,0 +1,9 @@
+# Secure Uploads Directory Policy
+# Disable PHP Engine Execution
+php_flag engine off
+
+# Deny direct access to any PHP files
+<Files "*.php">
+    Order Deny,Allow
+    Deny from all
+</Files>
